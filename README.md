@@ -1,64 +1,91 @@
 # Site do CFC Querência
 
-Site novo da autoescola, feito com **Astro + TypeScript + Tailwind**, usando **React** só onde precisa de interação.
+Site oficial da **Autoescola CFC Querência**, em Querência-MT. Está no ar e é usado no dia a dia da autoescola para atrair alunos pelo Google e levar o contato direto para o WhatsApp.
 
-## Como rodar no seu computador
+🌐 **No ar:** [cfcquerencia.com](https://cfcquerencia.com)
 
-1. Instale o [Node.js](https://nodejs.org) versão 24 (LTS).
-2. No terminal, dentro desta pasta:
+![Astro](https://img.shields.io/badge/Astro-BC52EE?style=flat&logo=astro&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat&logo=tailwindcss&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?style=flat&logo=react&logoColor=61DAFB)
+![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat&logo=vercel&logoColor=white)
 
-```bash
-npm install      # baixa as dependências (só na primeira vez)
-npm run dev      # abre o site em http://localhost:4321 e atualiza sozinho quando você salva
-npm run build    # confere os tipos e gera o site final na pasta dist/
-npm run preview  # mostra o site final, igual vai ficar no ar
-```
+---
 
-## Onde fica cada coisa
+## O problema
+
+A autoescola recebia quase todos os pedidos de orçamento pelo WhatsApp, e cada atendimento começava do zero: quais planos existem, quanto custa, o que está incluído, como funciona o processo. O site precisava responder essas perguntas e aparecer para quem pesquisa autoescola em Querência no Google.
+
+## O que o site faz
+
+- **Planos de primeira habilitação** (moto + carro, só carro e só moto), com o preço "a partir de" de cada categoria e o que cada plano inclui
+- **Orçamento interativo:** a pessoa escolhe a categoria e quantas aulas quer, e o site abre o WhatsApp com a mensagem pronta
+- **Uma página por serviço**, pensada para quem procura no Google: primeira habilitação, CNH de moto, CNH de carro, adição de categoria e renovação de CNH
+- **Passo a passo do processo**, dúvidas frequentes, avaliações de alunos, fotos da estrutura e contato
+- **Botão fixo de WhatsApp** em todas as páginas
+
+## Tecnologias e por que cada uma
+
+| Tecnologia | Por que foi escolhida |
+| --- | --- |
+| **Astro** | Gera páginas HTML prontas. O Google lê tudo na hora e o site abre rápido até no 4G |
+| **Ilhas de React** | Só o orçamento interativo usa React, e ele só é baixado quando aparece na tela. O resto do site não carrega JavaScript |
+| **TypeScript** | Os dados (planos, preços, páginas) têm tipos. Um campo esquecido ou um texto no lugar de número trava o `npm run build` antes de ir para o ar |
+| **Tailwind CSS** | As cores da marca ficam num lugar só (`global.css`); trocou ali, muda o site inteiro |
+| **Vercel** | Cada `git push` na `main` publica uma versão nova automaticamente |
+
+## SEO local
+
+- Título e descrição de cada página falando "Querência-MT", do jeito que as pessoas pesquisam
+- Bloco JSON-LD dizendo ao Google que o site é de uma autoescola (`DrivingSchool`), com endereço e horário
+- Perguntas frequentes marcadas para aparecerem direto no resultado da busca
+- Sitemap gerado sozinho, imagem de compartilhamento (Open Graph) e redirecionamentos das páginas antigas
+
+## Conteúdo separado do código
+
+Quem cuida do site não precisa mexer em componente nenhum para atualizar informação. Tudo fica em `src/data/`:
+
+| Arquivo | O que tem |
+| --- | --- |
+| `site.ts` | Telefone, WhatsApp, endereço, horários |
+| `pacotes.ts` | Planos e preços reais, conferidos com o CFC em 29/10/2026 |
+| `paginas.ts` | Páginas de serviço; cada item vira uma página nova |
+| `faq.ts` | Perguntas frequentes |
+| `avaliacoes.ts` | Avaliações de alunos |
+| `servicos.ts` | Passos do processo e diferenciais |
+
+Para mudar um preço, basta editar `pacotes.ts`. Para criar uma página de serviço, basta copiar um item de `paginas.ts`.
+
+## Estrutura
 
 ```
 src/
-├── data/          ← CONTEÚDO. É aqui que você edita no dia a dia
-│   ├── site.ts       telefone, WhatsApp, endereço, horários, números
-│   ├── pacotes.ts    pacotes e preços (hoje com valores de exemplo)
-│   ├── faq.ts        perguntas frequentes
-│   └── servicos.ts   cards de objetivo, passos e diferenciais
-├── components/    ← pedaços da página, um arquivo por seção
-│   ├── Hero.astro          topo com título e botões
-│   ├── Pacotes.astro       cards de pacote
-│   ├── Simulador.tsx       componente React interativo
-│   └── ...
-├── layouts/
-│   └── Base.astro    estrutura comum: <head>, SEO, menu, rodapé
-├── lib/
-│   └── whatsapp.ts   monta o link do WhatsApp com a mensagem
-├── pages/         ← cada arquivo aqui vira uma página do site
-│   ├── index.astro   a home (/)
-│   └── 404.astro     página de "não encontrado"
-└── styles/
-    └── global.css    cores, fontes e classes de botão
-public/            ← arquivos servidos como estão (favicon, imagens, robots.txt)
+├── data/         conteúdo editável (veja a tabela acima)
+├── components/   uma seção da página por arquivo (Hero, Pacotes, Orcamento, Duvidas...)
+├── layouts/      Base.astro: <head>, SEO, menu e rodapé
+├── lib/          whatsapp.ts: monta o link do WhatsApp com a mensagem
+├── pages/        index, páginas de serviço ([servico].astro) e 404
+├── assets/       fotos e logo
+└── styles/       global.css: cores, fontes e botões
+public/           favicon, imagem de compartilhamento, robots.txt
 ```
 
-Procure por `TODO` no projeto para ver tudo que ainda falta preencher (preços, fotos, mapa, logo).
+## Como rodar
 
-## Por que cada escolha
+Requer [Node.js](https://nodejs.org) 24 (LTS).
 
-- **Astro**: gera páginas HTML prontas. O Google lê tudo na hora e o site abre rápido até no 4G. React puro montaria a página no navegador, o que é pior para SEO e mais lento.
-- **Ilhas de React**: só o simulador usa React. O `client:visible` em `Pacotes.astro` faz o navegador baixar o React apenas quando o simulador aparece na tela. O resto do site não carrega nenhum JavaScript.
-- **TypeScript**: os arquivos em `src/data/` têm tipos. Se você esquecer um campo de um pacote ou digitar um texto onde era número, o `npm run build` avisa antes de ir para o ar.
-- **Tailwind**: estilos direto no HTML (`class="rounded-2xl p-6"`). As cores da marca estão em `src/styles/global.css`, em `@theme`. Trocou ali, mudou no site inteiro.
-- **Conteúdo separado do layout**: para mudar um preço você não mexe em componente nenhum, só em `src/data/pacotes.ts`.
-- **SEO local**: `Base.astro` coloca título, descrição, Open Graph e um bloco JSON-LD dizendo ao Google que somos uma autoescola (`DrivingSchool`) em Querência-MT. A home também envia o FAQ nesse formato. O sitemap é gerado sozinho.
+```bash
+npm install      # instala as dependências
+npm run dev      # abre em http://localhost:4321 e atualiza ao salvar
+npm run build    # confere os tipos e gera o site final em dist/
+npm run preview  # mostra o site final, igual ao que vai para o ar
+```
 
-## Exercícios para aprender mexendo
+## Próximos passos
 
-1. Mude a cor `--color-marca` em `global.css` e veja o site todo mudar.
-2. Adicione uma pergunta em `faq.ts`.
-3. Crie `src/pages/primeira-habilitacao.astro` usando o `Base` como layout. Ele vira a página `/primeira-habilitacao`.
-4. Quando tiver os preços, preencha `precos` em `pacotes.ts` e faça o simulador mostrar o valor estimado.
-5. Crie um componente `Depoimentos.astro` com as avaliações reais do Google.
+- Orçamento que mostra o valor do plano escolhido e o custo total estimado com taxas e exames
+- Testes automáticos dos dados de preços no GitHub Actions
 
-## Publicar
+---
 
-O plano é hospedar de graça na Vercel, Netlify ou Cloudflare Pages ligada ao repositório do GitHub: cada `git push` publica uma nova versão. Depois é só apontar o domínio `cfcquerencia.com` para lá.
+Feito por [Felipe Moraski](https://github.com/Moraski).
