@@ -8,7 +8,6 @@ Site oficial da **Autoescola CFC Querência**, em Querência-MT. Está no ar e �
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat&logo=tailwindcss&logoColor=white)
 ![React](https://img.shields.io/badge/React-20232A?style=flat&logo=react&logoColor=61DAFB)
-![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat&logo=vercel&logoColor=white)
 
 ---
 
@@ -32,7 +31,7 @@ A autoescola recebia quase todos os pedidos de orçamento pelo WhatsApp, e cada 
 | **Ilhas de React** | Só o orçamento interativo usa React, e ele só é baixado quando aparece na tela. O resto do site não carrega JavaScript |
 | **TypeScript** | Os dados (planos, preços, páginas) têm tipos. Um campo esquecido ou um texto no lugar de número trava o `npm run build` antes de ir para o ar |
 | **Tailwind CSS** | As cores da marca ficam num lugar só (`global.css`); trocou ali, muda o site inteiro |
-| **Vercel** | Cada `git push` na `main` publica uma versão nova automaticamente |
+| **Hostinger** | Hospeda o site final (pasta `dist/`) no domínio cfcquerencia.com |
 
 ## SEO local
 
